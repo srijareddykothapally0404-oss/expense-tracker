@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Expense Tracker Pro - Track your expenses with advanced analytics">
+    <title>Smart Expense Tracker Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <span class="header-icon">💰</span>
+                    Smart Expense Tracker Pro
+                </h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="theme-toggle">
+                        <span id="theme-icon">🌙</span>
+                        <span>Theme</span>
+                    </button>
+                    <button class="btn btn-secondary" id="budget-btn">
+                        <span>📊</span>
+                        <span>Set Budget</span>
+                    </button>
+                    <button class="btn btn-secondary" id="export-btn">
+                        <span>📥</span>
+                        <span>Export</span>
+                    </button>
+                    <button class="btn btn-secondary" id="import-btn">
+                        <span>📤</span>
+                        <span>Import</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard">
+            <div class="stat-card">
+                <div class="stat-icon">💵</div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Expenses</div>
+                    <div class="stat-value">₹<span id="total-expenses">0</span></div>
+                    <div class="stat-trend" id="total-trend"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <div class="stat-label">This Month</div>
+                    <div class="stat-value">₹<span id="month-expenses">0</span></div>
+                    <div class="stat-trend" id="month-trend"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-label">Budget Remaining</div>
+                    <div class="stat-value">₹<span id="budget-remaining">0</span></div>
+                    <div class="stat-trend" id="budget-trend"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">Avg. Daily Spend</div>
+                    <div class="stat-value">₹<span id="avg-daily">0</span></div>
+                    <div class="stat-trend" id="avg-trend"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Expense Form -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span>➕</span>
+                    Add New Expense
+                </h2>
+            </div>
+            
+            <form id="expense-form" class="expense-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="expense-name">Expense Name *</label>
+                        <input 
+                            type="text" 
+                            id="expense-name" 
+                            placeholder="e.g., Grocery shopping"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expense-amount">Amount *</label>
+                        <input 
+                            type="number" 
+                            id="expense-amount" 
+                            placeholder="0.00" 
+                            step="0.01"
+                            min="0"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expense-category">Category *</label>
+                        <select id="expense-category" required>
+                            <option value="Food">🍔 Food & Dining</option>
+                            <option value="Travel">✈️ Travel & Transport</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Health">🏥 Health & Medical</option>
+                            <option value="Entertainment">🎮 Entertainment</option>
+                            <option value="Utilities">💡 Utilities & Bills</option>
+                            <option value="Investment">💎 Investment</option>
+                            <option value="Other">📌 Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expense-date">Date *</label>
+                        <input 
+                            type="date" 
+                            id="expense-date"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expense-notes">Notes (Optional)</label>
+                    <textarea 
+                        id="expense-notes" 
+                        rows="2" 
+                        placeholder="Add any additional details..."
+                    ></textarea>
+                </div>
+                
+                <div class="form-group-inline">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="is-recurring">
+                        <span>Recurring Expense</span>
+                    </label>
+                </div>
+                
+                <div id="recurring-options" class="recurring-options" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="recurring-frequency">Frequency</label>
+                            <select id="recurring-frequency">
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="yearly">Yearly</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-large">
+                    <span>➕</span>
+                    <span>Add Expense</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Expenses Display -->
+        <section class="card">
+            <!-- Tabs Navigation -->
+            <nav class="tabs">
+                <button class="tab active" data-tab="all">
+                    <span>📋</span>
+                    <span>All Expenses</span>
+                </button>
+                <button class="tab" data-tab="monthly">
+                    <span>📅</span>
+                    <span>Monthly View</span>
+                </button>
+                <button class="tab" data-tab="recurring">
+                    <span>🔄</span>
+                    <span>Recurring</span>
+                </button>
+                <button class="tab" data-tab="analytics">
+                    <span>📊</span>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+
+            <!-- All Expenses Tab -->
+            <div id="tab-all" class="tab-content active">
+                <div class="filters">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Search expenses..."
+                        >
+                    </div>
+                    
+                    <select id="filter-category" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Food">Food & Dining</option>
+                        <option value="Travel">Travel & Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Health">Health & Medical</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Utilities">Utilities & Bills</option>
+                        <option value="Investment">Investment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    
+                    <select id="sort-by" class="filter-select">
+                        <option value="date-desc">Date (Newest)</option>
+                        <option value="date-asc">Date (Oldest)</option>
+                        <option value="amount-desc">Amount (High to Low)</option>
+                        <option value="amount-asc">Amount (Low to High)</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                    </select>
+                </div>
+                
+                <div id="expense-list" class="expense-list"></div>
+            </div>
+
+            <!-- Monthly View Tab -->
+            <div id="tab-monthly" class="tab-content">
+                <div class="month-selector">
+                    <button class="month-nav" id="prev-month">
+                        <span>◀</span>
+                        <span>Previous</span>
+                    </button>
+                    <div class="current-month" id="current-month-display"></div>
+                    <button class="month-nav" id="next-month">
+                        <span>Next</span>
+                        <span>▶</span>
+                    </button>
+                </div>
+                
+                <div class="budget-tracker" id="budget-tracker"></div>
+                
+                <div id="monthly-expense-list" class="expense-list"></div>
+                
+                <div class="monthly-summary" id="monthly-summary"></div>
+            </div>
+
+            <!-- Recurring Expenses Tab -->
+            <div id="tab-recurring" class="tab-content">
+                <div id="recurring-list" class="expense-list"></div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="tab-analytics" class="tab-content">
+                <section class="annual-budget-report" id="annual-budget-report"></section>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Spending by Category</h3>
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3 class="chart-title">Monthly Trend (Last 6 Months)</h3>
+                        <canvas id="trend-chart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3 class="chart-title">Top 10 Expenses</h3>
+                        <canvas id="top-expenses-chart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3 class="chart-title">Daily Spending (Last 7 Days)</h3>
+                        <canvas id="daily-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Budget Modal -->
+    <div id="budget-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Set Monthly Budget</h2>
+                <button class="modal-close" id="close-budget-modal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="budget-amount">Monthly Budget Amount</label>
+                    <input 
+                        type="number" 
+                        id="budget-amount" 
+                        placeholder="Enter your monthly budget"
+                        step="0.01"
+                        min="0"
+                    >
+                    <p class="budget-reset-hint">This amount starts fresh each calendar month. Unused budget does not carry over.</p>
+                </div>
+                
+                <div class="budget-suggestions">
+                    <p class="suggestions-label">Quick suggestions:</p>
+                    <div class="suggestion-chips">
+                        <button class="suggestion-chip" data-amount="10000">₹10,000</button>
+                        <button class="suggestion-chip" data-amount="25000">₹25,000</button>
+                        <button class="suggestion-chip" data-amount="50000">₹50,000</button>
+                        <button class="suggestion-chip" data-amount="100000">₹1,00,000</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-budget">Cancel</button>
+                <button class="btn btn-primary" id="save-budget">Save Budget</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Import Data</h2>
+                <button class="modal-close" id="close-import-modal">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="import-area">
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                    <button class="btn btn-primary btn-large" id="select-file-btn">
+                        <span>📁</span>
+                        <span>Select JSON File</span>
+                    </button>
+                    <p class="import-hint">Choose a previously exported expense data file</p>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-import">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Hidden File Input for Import -->
+    <input type="file" id="file-input" accept=".json" style="display: none;">
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
